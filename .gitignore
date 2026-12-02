@@ -10,13 +10,7 @@ var/
 *.sqlite
 .DS_Store
 Thumbs.db
-gradlew
-gradlew.bat
-gradle/wrapper/
 .gradle/
-**/gradlew
-**/gradlew.bat
-**/gradle/wrapper/**
 **/.gradle/
 .temp/
 backend/media/

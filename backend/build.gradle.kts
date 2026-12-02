@@ -10,7 +10,7 @@ version = "0.1.0-SNAPSHOT"
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(23))
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 
@@ -44,6 +44,11 @@ dependencies {
 
 repositories {
     mavenCentral()
+}
+
+// Only produce the executable boot jar (no *-plain.jar), needed by the Dockerfile
+tasks.jar {
+    enabled = false
 }
 
 tasks.withType<Test>().configureEach {
