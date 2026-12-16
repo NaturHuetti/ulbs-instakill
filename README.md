@@ -67,3 +67,13 @@ npm run dev
 With default settings, you will be able to access the frontend on `http://localhost:5173/` 
 It assumes the backend is running at `http://localhost:8080`.
 Check `vite.config.js` for these settings.
+
+## Event-driven notifications (RabbitMQ)
+
+Liking a post publishes a `LikeCreatedEvent` (JSON: `type`, `postId`, `userId`, `occurredAt`) to the RabbitMQ queue `like_events`. A separate Python worker (`consumer/`) turns these into ntfy.sh notifications. The backend does not depend on the worker; if RabbitMQ is down, likes still work and a warning is logged.
+
+```bash
+podman run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 docker.io/library/rabbitmq:4-management
+# management UI: http://localhost:15672 (guest / guest)
+pip install -r consumer/requirements.txt && python consumer/notification_consumer.py
+```

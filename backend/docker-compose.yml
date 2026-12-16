@@ -12,12 +12,19 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  rabbitmq:
+    image: docker.io/library/rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
   backend:
     image: instakill-backend
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
       SPRING_DATASOURCE_USERNAME: myuser
       SPRING_DATASOURCE_PASSWORD: mypassword
+      RABBITMQ_HOST: rabbitmq
     ports:
       - "8080:8080"
     depends_on:
@@ -30,6 +37,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
       SPRING_DATASOURCE_USERNAME: myuser
       SPRING_DATASOURCE_PASSWORD: mypassword
+      RABBITMQ_HOST: rabbitmq
     ports:
       - "8081:8080"
     depends_on:

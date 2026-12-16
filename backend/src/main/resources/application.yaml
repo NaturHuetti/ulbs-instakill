@@ -4,6 +4,12 @@ spring:
     driver-class-name: org.postgresql.Driver
     username: ${DB_USERNAME:instakill}
     password: ${DB_PASSWORD:instakill_password}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    connection-timeout: 2s
   jpa:
     hibernate:
       ddl-auto: update
@@ -32,6 +38,9 @@ instakill:
     secret: change-me-change-me-change-me-change-me-change-me-secret-key-1234
     issuer: instakill
     ttl-minutes: 120
+  events:
+    rabbit:
+      enabled: ${RABBIT_EVENTS_ENABLED:true}
   ntfy:
     enabled: true
     base-url: https://ntfy.sh

@@ -43,3 +43,15 @@ Cookie: ACCESS_TOKEN={{token}}
 {
   "text": "Went to the beach today."
 }
+
+### Publish a test message to RabbitMQ queue like_events (management API)
+POST http://localhost:15672/api/exchanges/%2F/amq.default/publish
+Authorization: Basic Z3Vlc3Q6Z3Vlc3Q=
+Content-Type: application/json
+
+{
+  "properties": {},
+  "routing_key": "like_events",
+  "payload": "{\"postId\": 42, \"userId\": 7}",
+  "payload_encoding": "string"
+}
