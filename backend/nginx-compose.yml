@@ -13,6 +13,16 @@ services:
     networks:
       - instakill-net
 
+  rabbitmq:
+    image: docker.io/library/rabbitmq:4-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - instakill-net
+
   backend1:
     image: instakill-backend
     container_name: backend1
@@ -22,6 +32,7 @@ services:
       SPRING_DATASOURCE_USERNAME: myuser
       SPRING_DATASOURCE_PASSWORD: mypassword
       INSTANCE_NAME: backend1
+      RABBITMQ_HOST: rabbitmq
     depends_on:
       - db
     networks:
